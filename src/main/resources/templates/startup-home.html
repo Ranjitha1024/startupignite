@@ -1,0 +1,224 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Startup Hub Dashboard</title>
+  <style>
+    :root {
+      --primary: #5c6ac4;
+      --secondary: #3f51b5;
+      --light: #f0f4ff;
+      --dark: #1a1a2e;
+      --accent: #6a00ff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+    }
+
+   
+    .navbar {
+      background-color: var(--secondary);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #f0f0f0;
+    }
+
+    .logout-btn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 25px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #34495e;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        padding: 15px 0;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+   
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #333;
+    }
+
+    .card p {
+      color: #666;
+    }
+
+    .upload-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .upload-btn:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navbar">
+    <div class="logo">🚀 StartupIgnite</div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/startup/home">Home</a></li>
+      <li><a href="/startup/profile">Profile</a></li>
+      <li><a href="/startup/pitch">Pitch Deck</a></li>
+      <li><a href="/startup/investors">Investors</a></li>
+      <li><a href="/startup/idea">Upload Idea</a></li>
+      <li><button class="logout-btn" onclick="logout()">Logout</button></li>
+    </ul>
+  </nav>
+
+  
+  <div class="container">
+    <div class="card">
+      <h2>👤 Profile</h2>
+      <p>Manage your startup profile, company details, and co-founder info.</p>
+      <button class="upload-btn" onclick="location.href='/startup/profile/'">Edit Profile</button>
+    </div>
+
+    <div class="card">
+      <h2>📊 Pitch Deck Reviews</h2>
+      <p>Upload your pitch decks and get feedback from mentors and investors.</p>
+      <button class="upload-btn" onclick="location.href='/startup/pitch'">Upload Pitch Deck</button>
+    </div>
+
+    <div class="card">
+      <h2>💼 Investors Info</h2>
+      <p>View a list of potential investors and their investment interests.</p>
+      <button class="upload-btn" onclick="location.href='/startup/investors'">View Investors</button>
+    </div>
+
+    <div class="card">
+      <h2>💡 Upload Startup Idea</h2>
+      <p>Share your new idea, get community feedback, and improve your concept.</p>
+      <button class="upload-btn" onclick="location.href='/startup/idea'">Submit Idea</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    function logout() {
+      alert("You have been logged out.");
+      window.location.href = "/";
+    }
+  </script>
+
+</body>
+</html>

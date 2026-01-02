@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Startup Idea - StartupIgnite</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; }
+    .container { max-width: 700px; margin: 50px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h2 { margin-bottom: 20px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 20px; padding: 10px 16px; background: #f39c12; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #d9820d; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💡 Upload Startup Idea</h2>
+    <form th:action="@{/startup/saveidea}" method="post">
+      <label>Startup Name</label>
+      <input type="text" name="startupName" required>
+      
+      <label>Idea Title</label>
+      <input type="text" name="ideaTitle" required>
+      
+      <label>Idea Description</label>
+      <textarea name="ideaDescription" rows="5" required></textarea>
+      
+      <label>Expected Outcome / Goal</label>
+      <textarea name="expectedOutcome" rows="3"></textarea>
+      
+      <button type="submit">Submit Idea</button>
+    </form>
+  </div>
+</body>
+</html>

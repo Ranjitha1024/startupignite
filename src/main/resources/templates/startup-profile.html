@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Startup Profile</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #e8f0fe);
+            color: #333;
+        }
+        .profile-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: #fff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .profile-header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            margin-bottom: 15px;
+        }
+        .profile-header h1 { font-size: 30px; margin-bottom: 10px; }
+        .profile-header p { font-size: 16px; opacity: 0.9; }
+        .section-title {
+            font-size: 20px; font-weight: 600; color: #1976d2;
+            margin-bottom: 15px; border-left: 5px solid #1976d2;
+            padding-left: 10px;
+        }
+        .profile-content { padding: 30px; }
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f9f9f9; border-radius: 10px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .info-card label { font-weight: bold; color: #555; display: block; margin-bottom: 5px; }
+        .info-card p { margin: 0; color: #444; }
+        .pitch-links a {
+            display: inline-block; margin: 8px 12px 8px 0;
+            padding: 10px 18px; border-radius: 6px;
+            background: #1976d2; color: #fff; text-decoration: none; font-size: 14px; transition: 0.3s;
+        }
+        .pitch-links a:hover { background: #0d47a1; }
+        .action-buttons { text-align: center; margin: 30px 0; }
+        .action-buttons a {
+            display: inline-block; padding: 12px 25px; margin: 0 10px;
+            border-radius: 8px; text-decoration: none; font-size: 15px; transition: 0.3s;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn-primary:hover { background: #0d47a1; }
+        .btn-secondary { background: #f1f1f1; color: #333; border: 1px solid #ccc; }
+        .btn-secondary:hover { background: #ddd; }
+    </style>
+</head>
+<body>
+<div class="profile-container">
+
+    <!-- Header -->
+    <div class="profile-header">
+    <img th:if="${startup != null}" th:src="${startup.logo != null ? startup.logo : '/images/default-logo.png'}" alt="Logo">
+    <h1 th:text="${startup != null ? startup.company : 'Company Name'}">Company Name</h1>
+    <p th:text="${startup != null ? startup.tagline : 'Innovating the Future'}">Innovating the Future</p>
+</div>
+
+
+    <!-- Content -->
+    <div class="profile-content">
+
+        <!-- About Section -->
+        <div class="section-title">About</div>
+        <p th:text="${startup.description}">
+            Our mission is to revolutionize the tech industry by creating AI-driven solutions that improve everyday life.
+        </p>
+
+        <!-- Business Details -->
+        <div class="section-title">Business Information</div>
+        <div class="info-grid">
+            <div class="info-card"><label>Industry</label><p th:text="${startup.industry}">Technology</p></div>
+            <div class="info-card"><label>Stage</label><p th:text="${startup.stage}">Seed</p></div>
+            <div class="info-card"><label>Funding</label><p th:text="${startup.funding}">$500,000</p></div>
+            <div class="info-card"><label>Team Size</label><p th:text="${startup.teamSize}">10</p></div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="section-title">Contact Details</div>
+        <div class="info-grid">
+            <div class="info-card"><label>Email</label><p th:text="${startup.email}">email@company.com</p></div>
+            <div class="info-card"><label>Phone</label><p th:text="${startup.phone}">+91 9876543210</p></div>
+            <div class="info-card"><label>Website</label><p><a th:href="${startup.website}" target="_blank">www.company.com</a></p></div>
+            <div class="info-card"><label>Location</label><p th:text="${startup.location}">Bangalore, India</p></div>
+        </div>
+
+        <!-- Pitch Materials -->
+        <div class="section-title">Pitch Materials</div>
+        <div class="pitch-links">
+            <img th:src="@{${startup.logo}}" alt="Logo">
+            <a th:href="@{${startup.website}}" target="_blank">🌐 Visit Website</a>
+            <a th:if="${startup.pitchPdf != null}" th:href="@{${startup.pitchPdf}}" target="_blank">📄 Pitch PDF</a>
+            <a th:if="${startup.pitchPpt != null}" th:href="@{${startup.pitchPpt}}" target="_blank">📊 Pitch Deck</a>
+            <a th:if="${startup.pitchVideo != null}" th:href="@{${startup.pitchVideo}}" target="_blank">🎥 Video</a>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="action-buttons">
+            <a th:href="@{/startup/profile/edit}" class="btn-primary">✏️ Edit Profile</a>
+            <a th:href="@{/startup/dashboard}" class="btn-secondary">⬅ Back to Dashboard</a>
+            <a th:href="@{/logout}" class="btn-secondary">🚪 Logout</a>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

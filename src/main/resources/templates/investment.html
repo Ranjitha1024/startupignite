@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment</title>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">🚀 StartupIgnite</div>
+    <ul class="nav-links">
+        <li><a href="/investor/home">Dashboard</a></li>
+      
+    </ul>
+  </nav>
+    
+<div class="portfolio-container">
+    <h2>My Investment Portfolio</h2>
+    <div class="investment-card" th:each="investment : ${startups}">
+        <h3 th:text="${investment.name}">Startup Name</h3>
+        <p><strong>Industry:</strong> <span th:text="${investment.industry}"></span></p>
+        <!-- <p><strong>Funding Stage:</strong> <span th:text="${investment.fundingStage}"></span></p> -->
+        <p><strong>Amount Invested:</strong> $<span th:text="${investedAmount}"></span></p>
+        <!-- <p><strong>Equity Stake:</strong> <span th:text="${investment.equity}%"></span></p> -->
+        <!-- <p><strong>Status:</strong> <span th:text="${investment.status}"></span></p> -->
+    </div>
+</div>
+    <style>
+        :root {
+      --primary: #5c6ac4;
+      --secondary: #3f51b5;
+      --light: #f0f4ff;
+      --dark: #1a1a2e;
+      --accent: #6a00ff;
+    }
+    .navbar {
+      /* background: #9ba7d6; */
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--secondary);
+      /* padding: 1rem 0; */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fcfbfd;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      padding-right: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fbf9f9;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fcfbfd;
+    }
+        body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+.portfolio-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.investment-card {
+    background: #ffffff;
+    border: 1px solid #e1e1e1;
+    border-left: 6px solid #4caf50;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.investment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.investment-card h3 {
+    margin-top: 0;
+    color: #34495e;
+    font-size: 22px;
+}
+
+.investment-card p {
+    margin: 8px 0;
+    color: #555;
+    font-size: 16px;
+}
+
+.investment-card strong {
+    color: #000;
+}
+        .investment-card span {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .action-button {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .action-button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+    </style>
+</body>
+</html>

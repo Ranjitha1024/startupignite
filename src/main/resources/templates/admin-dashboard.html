@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #2d3e50;
+            --secondary: #1abc9c;
+            --bg: #f4f7fa;
+            --white: #fff;
+            --gray: #7b8a8b;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+        }
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0; bottom: 0;
+            width: 220px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 30px 0;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.6em;
+            letter-spacing: 2px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin: 20px 0;
+        }
+        .sidebar ul li a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 30px;
+            display: block;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .sidebar ul li a:hover, .sidebar ul li.active a {
+            background: var(--secondary);
+        }
+        .main-content {
+            margin-left: 220px;
+            padding: 40px 50px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 2em;
+            color: var(--primary);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .user-info img {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .user-info span {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 30px;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: var(--secondary);
+            font-size: 1.2em;
+        }
+        .card .number {
+            font-size: 2.2em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .table-section {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+        }
+        th {
+            background: var(--bg);
+            color: var(--primary);
+        }
+        tr:nth-child(even) {
+            background: #f9fbfc;
+        }
+        tr:hover {
+            background: #eaf6f6;
+        }
+        @media (max-width: 900px) {
+            .cards { flex-direction: column; }
+            .main-content { padding: 20px; }
+        }
+        @media (max-width: 600px) {
+            .sidebar { width: 100px; padding: 10px 0; }
+            .sidebar h2 { font-size: 1em; }
+            .sidebar ul li a { padding: 10px 10px; font-size: 0.9em; }
+            .main-content { margin-left: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <ul>
+            <li class="active"><a th:href="@{/admin/dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/admin/users}">Users</a></li>
+            <li><a th:href="@{/admin/settings}">Settings</a></li>
+            <li><a th:href="@{/logout}">Logout</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <img th:src="@{/images/admin-avatar.png}" alt="Admin">
+                <span th:text="${adminName}">Admin Name</span>
+            </div>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Users</h3>
+                <div class="number" th:text="${totalUsers}">1200</div>
+            </div>
+            <div class="card">
+                <h3>Active Sessions</h3>
+                <div class="number" th:text="${activeSessions}">87</div>
+            </div>
+            <div class="card">
+                <h3>New Signups</h3>
+                <div class="number" th:text="${newSignups}">34</div>
+            </div>
+            <div class="card">
+                <h3>Revenue</h3>
+                <div class="number" th:text="${revenue}">$12,300</div>
+            </div>
+        </div>
+        <div class="table-section">
+            <h2>Recent Users</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${recentUsers}">
+                        <td th:text="${user.name}">John Doe</td>
+                        <td th:text="${user.email}">john@example.com</td>
+                        <td th:text="${#dates.format(user.joined, 'dd MMM yyyy')}">01 Jan 2024</td>
+                        <td>
+                            <span th:text="${user.active ? 'Active' : 'Inactive'}"
+                                  th:style="'color:' + (user.active ? '#1abc9c' : '#e74c3c')">
+                                Active
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

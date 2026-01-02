@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Investors</title>
+    <style>
+body { font-family:'Segoe UI', sans-serif; display:flex; min-height:100vh; background:#f8fafc; }
+.sidebar { width:220px; background:#111827; padding:20px; color:white; }
+.sidebar a { display:block; padding:12px; color:white; text-decoration:none; margin-bottom:5px; border-radius:6px; }
+.sidebar a:hover { background:#374151; }
+.logout-btn { margin-top:30px; width:100%; padding:10px; border:none; border-radius:6px; background:#ef4444; color:white; cursor:pointer; }
+.main-content { flex-grow:1; padding:30px; }
+.table-wrapper { background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+.search-box { width:100%; padding:8px; margin-bottom:15px; border-radius:6px; border:1px solid #d1d5db; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #e5e7eb; }
+th { background:#1f2937; color:white; }
+tr:hover { background:#f1f5f9; }
+.badge-green { background:#16a34a; color:white; padding:4px 8px; border-radius:6px; font-size:0.85rem; }
+.badge-red { background:#ef4444; color:white; padding:4px 8px; border-radius:6px; font-size:0.85rem; }
+.btn { text-decoration:none; padding:6px 10px; border-radius:6px; margin-right:5px; font-size:0.85rem; }
+.btn-contact { background:#10b981; color:white; }
+.btn-block { background:#ef4444; color:white; }
+.btn-delete { background:#f59e0b; color:white; }
+.btn:hover { opacity:0.85; }
+
+    </style>
+    <!-- <link rel="stylesheet" href="/css/admin-investors.css"> -->
+</head>
+<body>
+<div class="sidebar">
+    <h2>StartupIgnite</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Startups</a>
+    <a th:href="@{/admin/investors}">💼 Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+    <form th:action="@{/logout}" method="post">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div>
+
+<div class="main-content">
+    <h1>Manage Investors</h1>
+    <div class="table-wrapper">
+        <input type="text" placeholder="Search investors..." class="search-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="investor : ${investors}">
+                    <td th:text="${investor.id}"></td>
+                    <td th:text="${investor.name}"></td>
+                    <td th:text="${investor.email}"></td>
+                    <td>
+                        <span th:text="${investor.status}" 
+                              th:classappend="${investor.status=='Active'}?'badge-green':'badge-red'"></span>
+                    </td>
+                    <td>
+                        <a th:href="'mailto:' + ${investor.email}" class="btn btn-contact">✉️ Contact</a>
+                        <a th:href="@{/admin/investor/block/{id}(id=${investor.id})}" class="btn btn-block">🚫 Block</a>
+                        <a th:href="@{/admin/investor/delete/{id}(id=${investor.id})}" class="btn btn-delete">🗑️ Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

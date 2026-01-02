@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Investor Profile</title>
+    <style>
+        :root {
+      --primary: #5c6ac4;
+      --secondary: #3f51b5;
+      --light: #f0f4ff;
+      --dark: #1a1a2e;
+      --accent: #6a00ff;
+    }
+    .navbar {
+      /* background: #9ba7d6; */
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--secondary);
+      /* padding: 1rem 0; */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fcfbfd;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      padding-right: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fbf9f9;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fcfbfd;
+    }
+        body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5f6fa;
+    /* display: flex; */
+    /* justify-content: center; */
+    /* padding: 40px; */
+}
+
+/* .container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+} */
+
+.profile-card {
+    margin-top: 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    width: 350px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+.profile-card h2 {
+    font-size: 22px;    
+    margin-bottom: 10px;
+}
+.profile-card p {
+    font-size: 16px;        
+    color: #555;
+}
+.profile-card button {
+    background-color: #4caf50;
+    color: white;
+    border: none;   
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+    <div class="logo">🚀 StartupIgnite</div>
+    <ul class="nav-links">
+      <li><a href="/investor/home">Home</a></li>
+     
+    </ul>
+  </nav>
+  <div class="container">
+    <center><div class="profile-card">
+        <!-- <img th:src="@{'/uploads/' + ${investor.profileImage}}" alt="Profile Picture" class="profile-img"> -->
+        <h2 th:text="${investor.name}"></h2>
+        <p><strong>Email:</strong> <span th:text="${investor.email}"></span></p>
+        <!-- <p><strong>Organization:</strong> <span th:text="${investor.organization}"></span></p> -->
+        <!-- <p><strong>Expertise:</strong> <span th:text="${investor.expertise}"></span></p> -->
+        <!-- <p><strong>About:</strong> <span th:text="${investor.profileSummary}"></span></p> -->
+        
+        <button onclick="location.href='/investor/edit'">Edit Profile</button>
+        
+    </div>
+    </center>
+    </div>
+</body>
+</html>

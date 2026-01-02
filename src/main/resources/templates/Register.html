@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+        * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e6f0ff; /* light blue */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 20px 25px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.75em;
+      margin-top: -6px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 9px;
+      background-color: #007bff; /* blue */
+      color: white;
+      border: none;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3; /* darker blue */
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .login-link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <form action="/register" method="post" th:object="${userDto}">
+    <h2>Register</h2>
+
+    <label for="name">Name</label>
+    <input type="text" th:field="*{name}" id="name" />
+    <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+
+    <label for="email">Email</label>
+    <input type="email" th:field="*{email}" id="email" />
+    <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+    <label for="mobile">Mobile</label>
+    <input type="text" th:field="*{mobile}" id="mobile" />
+    <span class="error" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></span>
+
+    <label for="password">Password</label>
+    <input type="password" th:field="*{password}" id="password" />
+    <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" th:field="*{confirmPassword}" id="confirmPassword" />
+    <span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+
+    <label>Role</label>
+    <div class="radio-group">
+      <label><input type="radio" th:field="*{role}" value="Startup"> Startup</label>
+      <label><input type="radio" th:field="*{role}" value="Investor"> Investor</label>
+      <label><input type="radio" th:field="*{role}" value="Admin"> Admin</label>
+    </div>
+    <span class="error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></span>
+
+    <div class="checkbox">
+      <input type="checkbox" th:field="*{terms}" value="true" id="terms" />
+      <label for="terms">I Agree to Terms & conditions</label>
+    </div>
+    <span class="error" th:if="${#fields.hasErrors('terms')}" th:errors="*{terms}"></span>
+
+    <button type="submit">Register</button>
+
+    <div class="login-link">
+      Already have an account? <a href="/login">Login</a>
+    </div>
+  </form>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .error {
+      color: red;
+      font-size: 0.85em;
+    }
+    .checkbox {
+      margin-top: 10px;
+    }
+    .radio-group {
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .login-link {
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <form th:action="@{/register}" method="post" th:object="${userDto}">
+    <h2 style="text-align:center;">Register</h2>
+
+    <label>Name</label>
+    <input type="text" th:field="*{name}" />
+    <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" />
+    <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+    <label>Mobile</label>
+    <input type="text" th:field="*{mobile}" />
+    <div class="error" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></div>
+
+    <label>Password</label>
+    <input type="password" th:field="*{password}" />
+    <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+    <label>Confirm Password</label>
+    <input type="password" th:field="*{confirmPassword}" />
+    <div class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+
+    <label>Role</label>
+    <div class="radio-group">
+      <label><input type="radio" name="role" value="Startup" th:field="*{role}"> Startup</label>
+      <label><input type="radio" name="role" value="Investor" th:field="*{role}"> Investor</label>
+      <label><input type="radio" name="role" value="Admin" th:field="*{role}"> Admin</label>
+    </div>
+    <div class="error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
+
+    <div class="checkbox">
+      <input type="checkbox" th:field="*{terms}" id="terms" />
+      <label for="terms">I agree to the Terms and Conditions</label>
+    </div>
+    <div class="error" th:if="${#fields.hasErrors('terms')}" th:errors="*{terms}"></div>
+
+    <button type="submit">Register</button>
+
+    <div class="login-link">
+      Already have an account? <a th:href="@{/login}">Login</a>
+    </div>
+  </form>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | StartupConnect</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-box {
+      width: 320px;
+      padding: 12px 16px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 16px;
+      text-align: center;
+      margin: 8px 0 12px;
+    }
+
+    label {
+      font-size: 12px;
+      margin: 6px 0 2px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 5px 7px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+    }
+
+    .terms {
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .terms label {
+      display: flex;
+      align-items: center;
+    }
+
+    .terms a {
+      color: #007bff;
+      text-decoration: none;
+      margin-left: 3px;
+    }
+
+    .error {
+      font-size: 10px;
+      color: red;
+      margin-top: 1px;
+    }
+
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 7px;
+      font-size: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .login-link {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .login-link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-box">
+  <h2>Register</h2>
+  <form action="/register" method="post" th:object="${userDto}">
+
+    <label for="name">Name</label>
+    <input type="text" th:field="*{name}" id="name" />
+    <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+    <label for="email">Email</label>
+    <input type="email" th:field="*{email}" id="email" />
+    <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+    <label for="mobile">Mobile</label>
+    <input type="text" th:field="*{mobile}" id="mobile" />
+    <div class="error" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></div>
+
+    <label for="password">Password</label>
+    <input type="password" th:field="*{password}" id="password" />
+    <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" th:field="*{confirmPassword}" id="confirmPassword" />
+    <div class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+
+    <label>Role</label>
+    <div class="radio-group">
+      <label><input type="radio" th:field="*{role}" value="ADMIN"> Admin</label>
+      <label><input type="radio" th:field="*{role}" value="STARTUP"> Startup</label>
+      <label><input type="radio" th:field="*{role}" value="INVESTOR"> Investor</label>
+    </div>
+    <div class="error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
+
+    <div class="terms">
+      <label><input type="checkbox" th:field="*{terms}"> I agree to <a href="#">terms</a></label>
+      <div class="error" th:if="${#fields.hasErrors('terms')}" th:errors="*{terms}"></div>
+    </div>
+
+    <button type="submit">Register</button>
+
+    <div class="login-link">
+      Already have an account? <a href="/login">Login</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.querySelector("form").addEventListener("submit", function(e) {
+    let isValid = true;
+    let name = document.getElementById("name").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+    let role = document.querySelector("input[name='role']:checked");
+    let terms = document.querySelector("input[type='checkbox']").checked;
+
+    if (name.length < 3 || name.length > 20) {
+      alert("Name must be between 3 and 20 characters.");
+      isValid = false;
+    }
+
+    if (!/^\d{10}$/.test(mobile)) {
+      alert("Mobile must be exactly 10 digits.");
+      isValid = false;
+    }
+
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters.");
+      isValid = false;
+    }
+
+    if (password !== confirm) {
+      alert("Passwords do not match.");
+      isValid = false;
+    }
+
+    if (!role) {
+      alert("Please select a role.");
+      isValid = false;
+    }
+
+    if (!terms) {
+      alert("You must accept the terms and conditions.");
+      isValid = false;
+    }
+
+    if (!isValid) {
+      e.preventDefault(); // prevent form submission
+    }
+  });
+</script>
+
+</body>
+
+</html> -->

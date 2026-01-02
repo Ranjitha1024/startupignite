@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Pitch Deck - StartupIgnite</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; }
+    .container { max-width: 600px; margin: 50px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h2 { margin-bottom: 20px; color: #333; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 20px; padding: 10px 16px; background: #27ae60; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #219150; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📊 Upload Pitch Deck</h2>
+    <form th:action="@{/startup/savepitchdeck}" method="post" enctype="multipart/form-data">
+      <label>Startup Name</label>
+      <input type="text" name="startupName" required>
+      
+      <label>Pitch Deck File (PDF/PPT)</label>
+      <input type="file" name="pitchDeckFile" accept=".pdf,.ppt,.pptx" required>
+      
+      <label>Description / Notes</label>
+      <textarea name="notes" rows="4"></textarea>
+      
+      <button type="submit">Upload</button>
+    </form>
+  </div>
+</body>
+</html>

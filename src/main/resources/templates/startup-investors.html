@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Investors Info</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        table {
+            width: 90%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #34495e;
+            color: white;
+        }
+
+        thead th {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+            transition: background 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #f0f4ff;
+        }
+
+        tbody td {
+            padding: 12px 15px;
+            font-size: 15px;
+            color: #555;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px auto;
+            text-align: center;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: background 0.3s ease;
+        }
+
+        a:hover {
+            background: #2980b9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+                width: 100%;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                margin-bottom: 15px;
+                background: #fff;
+                box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            tbody td {
+                display: flex;
+                justify-content: space-between;
+                padding: 10px;
+                font-size: 14px;
+                border-bottom: 1px solid #eee;
+            }
+
+            tbody td:last-child {
+                border-bottom: none;
+            }
+
+            tbody td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #2c3e50;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Available Investors</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Company</th>
+                <th>Focus</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="investor : ${investors}">
+                <td data-label="Name" th:text="${investor.name}"></td>
+                <td data-label="Email" th:text="${investor.email}"></td>
+                <td data-label="Company" th:text="${investor.company}"></td>
+                <td data-label="Focus" th:text="${investor.investmentFocus}"></td>
+                <td data-label="Location" th:text="${investor.location}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="text-align:center;">
+        <a href="/startup/dashboard">⬅ Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | StartupIgnite</title>
+    <style>
+        :root {
+      --primary: #5c6ac4;
+      --secondary: #3f51b5;
+      --light: #f0f4ff;
+      --dark: #1a1a2e;
+      --accent: #6a00ff;
+    }
+    .navbar {
+      /* background: #9ba7d6; */
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--secondary);
+      /* padding: 1rem 0; */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fcfbfd;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      padding-right: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fbf9f9;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fcfbfd;
+    }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 40px 32px;
+        }
+        h1 {
+            color: #2d3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #1e88e5;
+            margin-top: 32px;
+            font-size: 1.5rem;
+        }
+        p {
+            color: #444;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        .highlight {
+            color: #1e88e5;
+            font-weight: bold;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-top: 24px;
+        }
+        .feature-card {
+            flex: 1 1 250px;
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(30,136,229,0.07);
+            min-width: 220px;
+        }
+        .feature-card h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 20px 8px; }
+            .features { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+    <div class="logo">🚀 StartupIgnite</div>
+    <ul class="nav-links">
+      <li><a href="/aboutus">About Us</a></li>
+      <li><a href="/">Home</a></li>
+      <!-- <li><a href="#startups">Startups</a></li>
+      <li><a href="#investors">Investors</a></li> -->
+    </ul>
+  </nav>
+    <div class="container">
+        <h1>About <span class="highlight">StartupIgnite</span></h1>
+        <p>
+            <span class="highlight">StartupIgnite</span> is your trusted platform designed to bridge the gap between innovative startups and forward-thinking investors. Our mission is to empower entrepreneurs to showcase their ideas and connect them with investors seeking the next big opportunity.
+        </p>
+        <h2>For Startups</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>Showcase Your Vision</h3>
+                <p>Present your startup, share your story, and highlight your unique value proposition to a global audience of investors.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Connect & Collaborate</h3>
+                <p>Find mentors, advisors, and potential partners to accelerate your growth and turn your ideas into reality.</p>
+            </div>
+        </div>
+        <h2>For Investors</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>Discover Opportunities</h3>
+                <p>Explore a curated list of promising startups across various industries and stages, all in one place.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Smart Investment Tools</h3>
+                <p>Access detailed startup profiles, analytics, and connect directly with founders to make informed investment decisions.</p>
+            </div>
+        </div>
+        <h2>Our Commitment</h2>
+        <p>
+            At <span class="highlight">StartupIgnite</span>, we believe in fostering innovation and building a vibrant startup ecosystem. Whether you are an entrepreneur or an investor, our platform is here to support your journey and ignite your success.
+        </p>
+    </div>
+</body>
+</html>

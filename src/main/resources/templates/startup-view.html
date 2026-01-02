@@ -1,0 +1,96 @@
+
+ <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Startups</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			gap: 20px;
+			/* flex-direction: row; */
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 10px;
+        }
+
+        .profile-card {
+            background-color: #fff;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ddd;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #222;
+        }
+
+        .profile-info p {
+            margin: 6px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-button a {
+            text-decoration: none;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+<h1 style="text-align:center;">Startups</h1>
+<div class="container">
+    
+
+  <div th:each="startup : ${startups}" class="profile-card">
+    <div class="profile-info">
+        <h2 th:text="${startup.company}">Startup Name</h2>
+        <p><strong>Founder:</strong> <span th:text="${startup.name}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${startup.email}"></span></p>
+        <p><strong>Industry:</strong> <span th:text="${startup.industry}"></span></p>
+        <p><strong>Description:</strong> <span th:text="${startup.description}"></span></p>
+        <button>Contact</button>
+    </div>
+</div>
+
+   
+</div>
+ <div class="back-button">
+        <a href="/investor/home">← Back to Home</a>
+    </div>
+
+</body>
+</html>

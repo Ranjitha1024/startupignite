@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Startup</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>StartupIgnite</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Startups</a>
+    <a th:href="@{/admin/investors}">💼 Investors</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div>
+
+<div class="main-content">
+    <h1>Edit Startup</h1>
+
+    <div class="form-container">
+        <form th:action="@{/admin/startup/save}" 
+              method="post" 
+              enctype="multipart/form-data">
+
+            <input type="hidden" th:field="${startup.id}" />
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" th:field="${startup.company}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" th:field="${startup.email}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select th:field="${startup.status}">
+                    <option value="Active">Active</option>
+                    <option value="Blocked">Blocked</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Startup Logo</label>
+                <input type="file" name="logo">
+            </div>
+
+            <button type="submit" class="btn-save">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+<!-- 
+report 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+    <style>
+        body { font-family:'Segoe UI', sans-serif; display:flex; min-height:100vh; background:#f0f4f8; }
+body { font-family:'Segoe UI', sans-serif; display:flex; min-height:100vh; background:#f8fafc; }
+.sidebar { width:220px; background:#111827; padding:20px; color:white; }
+.sidebar a { display:block; padding:12px; color:white; text-decoration:none; margin-bottom:5px; border-radius:6px; }
+.sidebar a:hover { background:#374151; }
+.logout-btn { margin-top:30px; width:100%; padding:10px; border:none; border-radius:6px; background:#ef4444; color:white; cursor:pointer; }
+.main-content { flex-grow:1; padding:30px; }
+.table-wrapper { background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+.search-box { width:100%; padding:8px; margin-bottom:15px; border-radius:6px; border:1px solid #d1d5db; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #e5e7eb; }
+th { background:#1f2937; color:white; }
+tr:hover { background:#f1f5f9; }
+.badge-green { background:#16a34a; color:white; padding:4px 8px; border-radius:6px; font-size:0.85rem; }
+.badge-red { background:#ef4444; color:white; padding:4px 8px; border-radius:6px; font-size:0.85rem; }
+.btn { text-decoration:none; padding:6px 10px; border-radius:6px; margin-right:5px; font-size:0.85rem; }
+.btn-contact { background:#10b981; color:white; }
+.btn-block { background:#ef4444; color:white; }
+.btn-delete { background:#f59e0b; color:white; }
+.btn:hover { opacity:0.85; }
+.logout-btn { background:#ef4444; }
+.main-content { flex-grow:1; padding:30px; }
+h1 { font-size:28px; margin-bottom:20px; }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:20px; }
+.card { padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:center; background:white; }
+.gradient-blue { background:linear-gradient(135deg,#3b82f6,#60a5fa); color:white; }
+.gradient-green { background:linear-gradient(135deg,#10b981,#34d399); color:white; }
+.gradient-orange { background:linear-gradient(135deg,#f59e0b,#fbbf24); color:white; }
+.card h3 { margin-bottom:10px; }
+.card p { font-size:1.2rem; font-weight:bold; }
+
+    </style>
+    
+</head>
+<body>
+<div class="sidebar">
+    <h2>StartupIgnite</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Startups</a>
+    <a th:href="@{/admin/investors}">💼 Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+    <form th:action="@{/logout}" method="post">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div>
+
+<div class="main-content">
+    <h1>Reports</h1>
+    <div class="card-grid">
+        <div class="card gradient-blue">
+            <h3>Total Startups</h3>
+            <p th:text="${totalStartups}">25</p>
+        </div>
+        <div class="card gradient-green">
+            <h3>Total Investors</h3>
+            <p th:text="${totalInvestors}">18</p>
+        </div>
+        <div class="card gradient-orange">
+            <h3>Pending Approvals</h3>
+            <p th:text="${pendingApprovals}">4</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+ -->
+
+
+
+<!--
+setting 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings</title>
+    <style>
+        body { display: flex; height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #eef1f5; }
+        .sidebar { width: 220px; background-color: #1c1f26; color: white; padding-top: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; padding: 15px 20px; text-decoration: none; color: white; transition: background 0.3s; }
+        .sidebar a:hover { background-color: #333a47; }
+        .main-content { flex-grow: 1; padding: 30px; }
+        h1 { margin-bottom: 20px; }
+        form {
+            background-color: #fff; padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); max-width: 500px;
+        }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px;
+        }
+        button { background-color: #2980b9; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; }
+        button:hover { background-color: #1f6391; }
+        .back-link { display: inline-block; margin-top: 15px; color: #2980b9; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Manage Startups</a>
+    <a th:href="@{/admin/investors}">💼 Manage Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+</div>
+
+<div class="main-content">
+    <h1>Settings</h1>
+    <form th:action="@{/admin/settings/save}" method="post">
+        <label>Admin Name:</label>
+        <input type="text" name="adminName" th:value="${admin.name}">
+        <label>Email:</label>
+        <input type="email" name="adminEmail" th:value="${admin.email}">
+        <label>Password:</label>
+        <input type="password" name="adminPassword">
+        <button type="submit">Save Settings</button>
+    </form>
+    <a class="back-link" th:href="@{/admin/home}">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html> -->
+
+
+
+<!-- 
+admin-reports.html 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+    <style>
+        body { display: flex; height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #eef1f5; }
+        .sidebar { width: 220px; background-color: #1c1f26; color: white; padding-top: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; padding: 15px 20px; text-decoration: none; color: white; transition: background 0.3s; }
+        .sidebar a:hover { background-color: #333a47; }
+        .main-content { flex-grow: 1; padding: 30px; }
+        h1 { margin-bottom: 20px; }
+        .card { background-color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card h3 { margin-bottom: 15px; }
+        .back-link { display: inline-block; margin-top: 15px; color: #2980b9; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Manage Startups</a>
+    <a th:href="@{/admin/investors}">💼 Manage Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+</div>
+
+<div class="main-content">
+    <h1>Reports</h1>
+    <div class="card">
+        <h3>Startup Performance</h3>
+        <p>Number of startups approved: 25</p>
+        <p>Pending approvals: 4</p>
+    </div>
+    <div class="card">
+        <h3>Investor Statistics</h3>
+        <p>Total active investors: 18</p>
+    </div>
+    <a class="back-link" th:href="@{/admin/home}">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html> -->
+
+
+<!-- 
+admin-manage-investors.html 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Investors</title>
+    <style>
+        body { display: flex; height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #eef1f5; }
+        .sidebar { width: 220px; background-color: #1c1f26; color: white; padding-top: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; padding: 15px 20px; text-decoration: none; color: white; transition: background 0.3s; }
+        .sidebar a:hover { background-color: #333a47; }
+        .main-content { flex-grow: 1; padding: 30px; }
+        h1 { margin-bottom: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #e1e1e1; text-align: left; }
+        th { background-color: #1c1f26; color: #fff; }
+        tr:hover { background-color: #f1f5f9; }
+        a.action { color: #2980b9; text-decoration: none; margin-right: 10px; }
+        a.action:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 15px; color: #2980b9; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Manage Startups</a>
+    <a th:href="@{/admin/investors}">💼 Manage Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+</div>
+
+<div class="main-content">
+    <h1>Manage Investors</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="investor : ${investors}">
+            <td th:text="${investor.id}"></td>
+            <td th:text="${investor.name}"></td>
+            <td th:text="${investor.email}"></td>
+            <td>
+                <a th:href="@{/admin/investor/edit/{id}(id=${investor.id})}" class="action">Edit</a>
+                <a th:href="@{/admin/investor/delete/{id}(id=${investor.id})}" class="action">Delete</a>
+            </td>
+        </tr>
+    </table>
+    <a class="back-link" th:href="@{/admin/home}">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>
+ -->
+
+
+
+<!-- 
+admin-edit.html 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Startup</title>
+    <style>
+        body { display: flex; height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #eef1f5; }
+        .sidebar { width: 220px; background-color: #1c1f26; color: white; padding-top: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; padding: 15px 20px; text-decoration: none; color: white; transition: background 0.3s; }
+        .sidebar a:hover { background-color: #333a47; }
+        .main-content { flex-grow: 1; padding: 30px; }
+        h1 { margin-bottom: 20px; }
+        form {
+            background-color: #fff; padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); max-width: 500px;
+        }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input[type="text"], input[type="email"], input[type="file"] {
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px;
+        }
+        button { background-color: #2980b9; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; }
+        button:hover { background-color: #1f6391; }
+        .back-link { display: inline-block; margin-top: 15px; color: #2980b9; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Manage Startups</a>
+    <a th:href="@{/admin/investors}">💼 Manage Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+</div>
+
+<div class="main-content">
+    <h1>Edit Startup</h1>
+    <form th:action="@{/admin/startup/save}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" th:value="${startup.id}">
+        <label>Company Name:</label>
+        <input type="text" name="company" th:value="${startup.company}">
+        <label>Email:</label>
+        <input type="email" name="email" th:value="${startup.email}">
+        <label>Logo:</label>
+        <input type="file" name="logo">
+        <button type="submit">Save Changes</button>
+    </form>
+    <a class="back-link" th:href="@{/admin/startups}">⬅ Back to Startups</a>
+</div>
+
+</body>
+</html> -->
+
+
+
+
+
+<!-- 
+admin-manage-startups.html 
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Startups</title>
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #eef1f5;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #1c1f26;
+            color: white;
+            padding-top: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            transition: background 0.3s;
+        }
+        .sidebar a:hover { background-color: #333a47; }
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+        h1 { margin-bottom: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #e1e1e1; text-align: left; }
+        th { background-color: #1c1f26; color: #fff; }
+        tr:hover { background-color: #f1f5f9; }
+        a.action { color: #2980b9; text-decoration: none; margin-right: 10px; }
+        a.action:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 15px; color: #2980b9; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a th:href="@{/admin/home}">🏠 Home</a>
+    <a th:href="@{/admin/startups}">🚀 Manage Startups</a>
+    <a th:href="@{/admin/investors}">💼 Manage Investors</a>
+    <a th:href="@{/admin/reports}">📊 Reports</a>
+    <a th:href="@{/admin/settings}">⚙️ Settings</a>
+</div>
+
+<div class="main-content">
+    <h1>Manage Startups</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Company</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="startup : ${startups}">
+            <td th:text="${startup.id}"></td>
+            <td th:text="${startup.company}"></td>
+            <td th:text="${startup.email}"></td>
+            <td>
+                <a th:href="@{/admin/startup/edit/{id}(id=${startup.id})}" class="action">Edit</a>
+                <a th:href="@{/admin/startup/delete/{id}(id=${startup.id})}" class="action">Delete</a>
+            </td>
+        </tr>
+    </table>
+    <a class="back-link" th:href="@{/admin/home}">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html> -->
